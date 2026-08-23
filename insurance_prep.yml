@@ -1,0 +1,160 @@
+app:
+  description: 保険の問い合わせ文から、見積もりに必要な項目を抜き出して整理するデモ
+  icon: "🤖"
+  icon_background: "#FFEAD5"
+  mode: workflow
+  name: 保険見積もり下ごしらえAI
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods: []
+      number_limits: 3
+    opening_statement: ""
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ""
+      voice: ""
+  graph:
+    edges:
+      - data:
+          isInIteration: false
+          sourceType: start
+          targetType: llm
+        id: start-source-llm-target
+        source: "start_node"
+        sourceHandle: source
+        target: "llm_node"
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: llm
+          targetType: end
+        id: llm-source-end-target
+        source: "llm_node"
+        sourceHandle: source
+        target: "end_node"
+        targetHandle: target
+        type: custom
+        zIndex: 0
+    nodes:
+      - data:
+          desc: ""
+          selected: false
+          title: 開始
+          type: start
+          variables:
+            - label: お問い合わせ文
+              max_length: 1000
+              options: []
+              required: true
+              type: paragraph
+              variable: inquiry
+        height: 90
+        id: "start_node"
+        position:
+          x: 80
+          y: 280
+        positionAbsolute:
+          x: 80
+          y: 280
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          context:
+            enabled: false
+            variable_selector: []
+          desc: ""
+          model:
+            completion_params:
+              temperature: 0.3
+            mode: chat
+            name: gpt-4o-mini
+            provider: openai
+          prompt_template:
+            - id: system-prompt
+              role: system
+              text: |-
+                あなたは自動車保険の見積もり担当のアシスタントです。お客様から届いた、まとまっていない問い合わせ文を読み、見積もりに必要な項目を抜き出して整理してください。
+
+                抜き出す項目：
+                ・年齢
+                ・車種
+                ・等級
+                ・車両保険の希望（あり/なし）
+                ・免許証の色
+
+                ルール：
+                ・文中に書かれていない項目は「記載なし」と書く
+                ・推測では埋めない
+                ・「項目名：内容」の形で、箇条書きで出力する
+            - id: user-prompt
+              role: user
+              text: "{{#start_node.inquiry#}}"
+          selected: false
+          title: LLM
+          type: llm
+          variables: []
+          vision:
+            enabled: false
+        height: 98
+        id: "llm_node"
+        position:
+          x: 384
+          y: 280
+        positionAbsolute:
+          x: 384
+          y: 280
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          desc: ""
+          outputs:
+            - value_selector:
+                - "llm_node"
+                - text
+              variable: result
+          selected: false
+          title: 終了
+          type: end
+        height: 90
+        id: "end_node"
+        position:
+          x: 688
+          y: 280
+        positionAbsolute:
+          x: 688
+          y: 280
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
