@@ -68,4 +68,14 @@ Dify（ワークフロー）／ 大規模言語モデル（OpenAI互換）
 
 ---
 
+## ほかの制作物
+
+- [執事ニロ｜ネイルサロン予約まるごと自動化](https://github.com/Enishi26/shitsuji-niro-portfolio)｜LINE × n8n・本番稼働中
+- **保険見積もりの下ごしらえAI（このページ）**
+- [不動産の物件査定を自動化](https://github.com/Enishi26/fudosan-satei-portfolio)｜Google Apps Script・有償で受注
+
+[縁屋のプロフィール（3つの制作物の一覧・実績のまとめ）](https://github.com/Enishi26)
+
+---
+
 作成：縁屋（えにしや）
